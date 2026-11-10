@@ -42,10 +42,13 @@
   "enableDeviceSupport": true,
   "deviceOnboardingCompleted": true,
   "sidebarAutoSettleAfterDays": 5,
+  "idleCompaction": "onReturn",
   "snoozeLimitedThreads": true,
   "autoResumeLimitedThreads": true,
   "sidebarAutoSettleKeepPullRequests": true,
   "defaultThreadEnvMode": "worktree",
+  "branchNamingMode": "custom",
+  "branchNameInstructions": "Name the branch <type>/<description>, where type is the conventional commit type of the change (feat, fix, chore, ci, docs, refactor, perf, test) and description is 2-5 lowercase kebab-case words, for example fix/conversation-unread-not-null.",
   "providerInstances": {
     "codex": {
       "driver": "codex",
