@@ -3,6 +3,9 @@
 -- machine after editing. Font, theme, cursor and padding are Mac app settings,
 -- in nix/darwin/rex.nix.
 --
+-- My devbox gets a copy without the hosts, from getmateo/devboxes
+-- (hosts/devbox-psteinroe/rex.lua); copy changes over there too.
+--
 -- Rex defaults kept as-is: Cmd+Shift+P command palette, Cmd+T tab, Cmd+D /
 -- Cmd+Shift+D split, Cmd+K session picker, Cmd+Shift+C copy mode (vim keys).
 
