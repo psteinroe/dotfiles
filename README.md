@@ -63,9 +63,9 @@ transport, never a public listener. Check failures with
 `journalctl --user -u t3code`. No Funnel or public relay is configured.
 
 Each remote also runs a personal Rex server (`journalctl --user -u rex`) with
-`rex/init.lua` as its config. In Rex for Mac, **Add Remote Host…** with
-`ssh://user@host`. Switches never restart it, since that ends every session;
-run `systemctl --user restart rex` to pick up a new Rex.
+`rex/init.lua` as its config, which also declares the remotes as Mac hosts
+(`rex.host`, over SSH). Switches never restart it, since that ends every
+session; run `systemctl --user restart rex` to pick up a new Rex.
 
 ## T3 and authentication
 

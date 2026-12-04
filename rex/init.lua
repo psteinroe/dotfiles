@@ -6,6 +6,13 @@
 -- Rex defaults kept as-is: Cmd+Shift+P command palette, Cmd+T tab, Cmd+D /
 -- Cmd+Shift+D split, Cmd+K session picker, Cmd+Shift+C copy mode (vim keys).
 
+-- Remote hosts, over SSH (ssh_config aliases). Only the Mac connects out; the
+-- remotes share this file.
+if (os.getenv("HOME") or ""):match("^/Users/") then
+  rex.host({ label = "rdev", id = "host:30d56c34-7d77-48d1-bf07-490ec01951ba", endpoint = "ssh://psteinroe@rdev" })
+  rex.host({ label = "devbox", id = "host:64f5fbdf-0cbb-4ac0-bcc1-22c920e030c8", endpoint = "ssh://psteinroe@devbox-psteinroe" })
+end
+
 -- Sessions (Ghostty windows)
 rex.bind("cmd+shift+h", "session.previous")
 rex.bind("cmd+shift+l", "session.next")
