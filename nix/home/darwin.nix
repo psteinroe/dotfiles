@@ -2,7 +2,6 @@
 
 {
   xdg.configFile = {
-    "ghostty/config".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesPath}/ghostty.conf";
     "aerospace/aerospace.toml".source =
       config.lib.file.mkOutOfStoreSymlink "${dotfilesPath}/aerospace.toml";
   };

@@ -20,7 +20,7 @@
     mru-spaces = false;
     persistent-apps = [
       "/Applications/Safari.app"
-      "/Applications/Ghostty.app"
+      "/Applications/Rex.app"
       "/Applications/T3 Code (Beta).app"
       "/Applications/Slack.app"
       "/Applications/Linear.app"

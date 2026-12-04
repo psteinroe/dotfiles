@@ -26,6 +26,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Rex terminal: prebuilt release binary, stable channel. `nix flake update rex` moves to the
+    # newest release; the Mac app comes from Homebrew and updates itself.
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Remote skill sources
     gh-stack-skills = {
       url = "github:github/gh-stack";

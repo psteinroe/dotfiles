@@ -31,3 +31,8 @@ case "$OSTYPE" in
     )
     ;;
 esac
+
+# Inside Rex, its own `rex` must win over any other copy (Rex docs, "The CLI" > PATH).
+if [[ -n "$REX_BIN_DIR" ]]; then
+  path=($REX_BIN_DIR $path)
+fi

@@ -12,6 +12,7 @@
     ./shell.nix
     ./git.nix
     ./agents.nix
+    ./rex.nix
   ]
   ++ lib.optional isDarwin ./darwin.nix
   ++ lib.optional isLinux ./linux.nix

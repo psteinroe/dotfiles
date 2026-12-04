@@ -8,6 +8,7 @@
 {
   imports = [
     ./homebrew.nix
+    ./rex.nix
     ./system.nix
   ];
 

@@ -26,7 +26,7 @@
     casks = [
       "ausweisapp"
       "nikitabobko/tap/aerospace"
-      "ghostty"
+      "rex-app"
       "t3-code"
       "logitech-options"
       "slack"

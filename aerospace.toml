@@ -29,7 +29,7 @@ on-focus-changed = ['''exec-and-forget A=/opt/homebrew/bin/aerospace
     case $app in
       com.t3tools.t3code) home=1 ;;
       com.google.Chrome|com.apple.Safari) home=2 ;;
-      com.mitchellh.ghostty) home=3 ;;
+      com.superlogical.rex) home=3 ;;
       com.tinyspeck.slackmacgap) home=4 ;;
       com.linear) home=5 ;;
       com.apple.mail|com.apple.iCal) home=6 ;;
@@ -61,9 +61,9 @@ outer.top = 8
 outer.right = 8
 
 [mode.main.binding]
-# Launchers: T3 Code is the primary app, Ghostty has workspace 3
+# Launchers: T3 Code is the primary app, Rex has workspace 3
 alt-enter = ['workspace 1', 'exec-and-forget open -b com.t3tools.t3code']
-alt-shift-enter = ['workspace 3', 'exec-and-forget open -a Ghostty']
+alt-shift-enter = ['workspace 3', 'exec-and-forget open -a Rex']
 
 # Disable macOS app hiding shortcuts. Hidden/revealed windows can bypass
 # on-window-detected and reappear on the current workspace.
@@ -149,10 +149,9 @@ run = 'move-node-to-workspace 2'
 if.app-id = 'com.apple.Safari'
 run = 'move-node-to-workspace 2'
 
-# Ghostty floats on its own workspace. Native Ghostty tabs are kept; their
-# macOS tab surfaces should stay anchored here instead of being retiled/moved.
+# Rex floats on its own workspace; its tabs and splits are its own.
 [[on-window-detected]]
-if.app-id = 'com.mitchellh.ghostty'
+if.app-id = 'com.superlogical.rex'
 run = ['move-node-to-workspace 3', 'layout floating']
 
 [[on-window-detected]]

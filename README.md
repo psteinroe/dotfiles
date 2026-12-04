@@ -13,9 +13,9 @@ rebuild -u    # deliberately update pinned inputs first
 ```
 
 AeroSpace assigns T3 to workspace 1 (`alt-enter`, fullscreen), Chrome/Safari to 2,
-floating Ghostty to 3 (`alt-shift-enter`), Slack to 4, Linear to 5,
+floating Rex to 3 (`alt-shift-enter`), Slack to 4, Linear to 5,
 Mail/Calendar to 6 and Notes/Spotify to 7; everything else floats on 8. The
-Dock lists the same apps, with T3 after Safari and Ghostty.
+Dock lists the same apps, with T3 after Safari and Rex.
 
 ## Existing remotes
 
@@ -61,6 +61,11 @@ Tailscale must be enrolled before connecting. T3 binds only its tailnet IPv4
 address on port 3773: plain HTTP inside Tailscale's encrypted, authorized
 transport, never a public listener. Check failures with
 `journalctl --user -u t3code`. No Funnel or public relay is configured.
+
+Each remote also runs a personal Rex server (`journalctl --user -u rex`) with
+`rex/init.lua` as its config. In Rex for Mac, **Add Remote Host…** with
+`ssh://user@host`. Switches never restart it, since that ends every session;
+run `systemctl --user restart rex` to pick up a new Rex.
 
 ## T3 and authentication
 
