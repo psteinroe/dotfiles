@@ -14,6 +14,34 @@ default-root-container-orientation = 'horizontal'
 # Single-monitor setup: no monitor-follow mouse behavior needed
 on-focused-monitor-changed = []
 
+# on-window-detected only runs once per window, but AeroSpace restores
+# minimized windows onto whatever workspace is focused. Re-home assigned apps
+# on every focus change, following the window if it was the focused one.
+# Windows on a secondary monitor were put there on purpose and are left alone.
+# Keep the app -> workspace map in sync with the on-window-detected rules.
+on-focus-changed = ['''exec-and-forget A=/opt/homebrew/bin/aerospace
+  focused=$($A list-windows --focused --format '%{window-id}')
+  main=$($A list-monitors --format '%{monitor-id} %{monitor-is-main}' |
+    awk '$2 == "true" { print $1 }')
+  $A list-windows --all --format '%{window-id} %{monitor-id} %{workspace} %{app-bundle-id}' |
+  while read -r id mon ws app; do
+    [ "$mon" = "$main" ] || continue
+    case $app in
+      com.t3tools.t3code) home=1 ;;
+      com.google.Chrome|com.apple.Safari) home=2 ;;
+      com.mitchellh.ghostty) home=3 ;;
+      com.tinyspeck.slackmacgap) home=4 ;;
+      com.linear) home=5 ;;
+      com.apple.mail|com.apple.iCal) home=6 ;;
+      com.apple.Notes|com.spotify.client) home=7 ;;
+      *) continue ;;
+    esac
+    [ "$ws" = "$home" ] && continue
+    follow=; [ "$id" = "$focused" ] && follow=--focus-follows-window
+    $A move-node-to-workspace $follow --window-id "$id" "$home"
+    [ "$home" = 1 ] && $A fullscreen on --no-outer-gaps --window-id "$id"
+  done''']
+
 # Keep the seven daily workspaces stable and predictable
 persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7']
 
