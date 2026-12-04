@@ -75,7 +75,7 @@ remote auth user@host gh
 remote auth user@host mcp executor                  # Pi
 remote auth user@host mcp executor --client claude
 remote auth user@host mcp executor --client codex
-remote auth user@host aws                           # also gcloud, azure, infisical, exa
+remote auth user@host aws                           # also gcloud, azure, infisical, blacksmith, exa
 ```
 
 MCP/GitHub logins are independent on each remote. Approval opens in the Mac

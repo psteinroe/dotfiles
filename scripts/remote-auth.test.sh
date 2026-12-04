@@ -116,6 +116,21 @@ if azure_missing=$(HOME="$fixture/no-azure-home" _remote_main auth fixture-host 
 fi
 [[ "$azure_missing" == *'No Azure CLI login found'*'Run: az login'* ]]
 
+if (HOME="$fixture/no-azure-home" _remote_main auth fixture-host blacksmith) >/dev/null 2>&1; then
+  printf '%s\n' 'remote auth blacksmith succeeded without a local login' >&2
+  exit 1
+fi
+mkdir -p "$local_home/.blacksmith"
+printf '%s\n' '{"current_org":"fixture","orgs":{"fixture":{"token":"bs-fixture"}}}' > "$local_home/.blacksmith/credentials"
+blacksmith_output=$(HOME="$local_home" _remote_main auth fixture-host blacksmith)
+[[ "$blacksmith_output" == *"Copied Blacksmith login to fixture-host:$USER:$remote_home/.blacksmith/credentials"* ]]
+cmp "$local_home/.blacksmith/credentials" "$remote_home/.blacksmith/credentials"
+if [[ "$OSTYPE" == darwin* ]]; then
+  [[ "$(stat -f '%Lp' "$remote_home/.blacksmith")" == 700 && "$(stat -f '%Lp' "$remote_home/.blacksmith/credentials")" == 600 ]]
+else
+  [[ "$(stat -c '%a' "$remote_home/.blacksmith")" == 700 && "$(stat -c '%a' "$remote_home/.blacksmith/credentials")" == 600 ]]
+fi
+
 # Infisical: macOS Keychain (go-keyring) login -> remote encrypted file vault.
 decrypt_infisical_vault() {
   node - "$1" <<'JS'
@@ -191,6 +206,7 @@ all_output=$(
     _remote_main auth fixture-host all
 )
 [[ "$all_output" == *"Copied Exa API key"* ]]
+[[ "$all_output" == *"Copied Blacksmith login"* ]]
 [[ "$all_output" == *"Copied Infisical login for dev@example.com"* ]]
 [[ "$(decrypt_infisical_vault "$remote_home")" == "$(infisical_credentials)" ]]
 

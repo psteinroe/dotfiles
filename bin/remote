@@ -13,7 +13,7 @@ _remote_usage() {
     '       remote status|connect|shell HOST' \
     '       remote auth HOST gh' \
     '       remote auth HOST mcp SERVER [--client pi|claude|codex]' \
-    '       remote auth HOST exa|aws|gcloud|azure|infisical|all' \
+    '       remote auth HOST exa|aws|gcloud|azure|infisical|blacksmith|all' \
     '       remote auth HOST cliproxy          # proxy key; points Claude Code/Codex/Pi at it' \
     '' \
     'Update flags: --ref BRANCH --force' \
@@ -181,7 +181,7 @@ _remote_login() {
 _remote_auth_cloud() {
   local host=$1 kind=$2 identity remote_user remote_home remote_path
   case $kind in
-    exa|aws|gcloud|azure|infisical|cliproxy|all) ;;
+    exa|aws|gcloud|azure|infisical|blacksmith|cliproxy|all) ;;
     *) _remote_die 'Cloud/API-key transfer does not accept provider, MCP or GitHub OAuth.' ;;
   esac
   identity=$(ssh "$host" 'printf "%s\n%s\n" "$(id -un)" "$HOME"') || return
@@ -196,12 +196,14 @@ _remote_auth_cloud() {
       _remote_copy_aws || return
       _remote_copy_gcloud || return
       if _remote_has_azure_login; then _remote_copy_azure || return; fi
+      if [[ -s $HOME/.blacksmith/credentials ]]; then _remote_copy_blacksmith || return; fi
       _remote_copy_infisical ;;
     exa) _remote_copy_exa ;;
     aws) _remote_copy_aws ;;
     gcloud) _remote_copy_gcloud ;;
     azure) _remote_copy_azure ;;
     infisical) _remote_copy_infisical ;;
+    blacksmith) _remote_copy_blacksmith ;;
     cliproxy) _remote_copy_cliproxy ;;
   esac
 }
@@ -402,6 +404,25 @@ done
   printf '%s\n' "Copied Azure CLI auth to $host:$remote_user:$remote_home/.azure"
 }
 
+# The whole file: it holds one token per organization plus the selected one.
+_remote_copy_blacksmith() {
+  local credentials="$HOME/.blacksmith/credentials" runner
+  [[ -s $credentials ]] || { echo "No Blacksmith login found in $credentials. Run: blacksmith auth login" >&2; return 1; }
+  local remote_cmd='set -euo pipefail
+umask 077
+mkdir -p "$HOME/.blacksmith"
+chmod 700 "$HOME/.blacksmith"
+tmp=$(mktemp "$HOME/.blacksmith/credentials.XXXXXX")
+trap '\''rm -f "$tmp"'\'' EXIT
+cat > "$tmp"
+[ -s "$tmp" ] || { echo "No Blacksmith credentials received on stdin" >&2; exit 1; }
+mv "$tmp" "$HOME/.blacksmith/credentials"
+'
+  runner=$(_remote_runner "$remote_cmd") || return
+  ssh "$host" "$runner" <"$credentials" || return
+  printf '%s\n' "Copied Blacksmith login to $host:$remote_user:$remote_home/.blacksmith/credentials"
+}
+
 # Infisical on macOS keeps its login in the Keychain via go-keyring; the
 # headless remote uses the CLI's encrypted file vault (~/infisical-keyring).
 _remote_read_infisical_payload() {
@@ -548,7 +569,7 @@ _remote_main() {
       gh)
         [[ $# == 0 ]] || _remote_die 'Usage: remote auth HOST gh'
         _remote_login "$host" gh '' ;;
-      exa|aws|gcloud|azure|infisical|cliproxy|all)
+      exa|aws|gcloud|azure|infisical|blacksmith|cliproxy|all)
         [[ $# == 0 ]] || _remote_die 'Supply one cloud/API-key kind, or all.'
         _remote_auth_cloud "$host" "$kind" ;;
       *) _remote_die 'Use gh or mcp SERVER for independent login; only cloud credentials/API keys can be copied.' ;;
